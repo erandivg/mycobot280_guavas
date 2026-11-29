@@ -26,7 +26,7 @@ check the 12 V power supply and set the M5 screen to Transponder → USB UART ("
 ## Usage
 In every terminal:
 ```bash
-cd ~/Documents/cobot_ros2 && source /opt/ros/humble/setup.bash && source install/setup.bash
+source /opt/ros/humble/setup.bash && source install/setup.bash
 ```
 
 **Terminal 1 — camera + detector** (with the venv):
@@ -49,10 +49,5 @@ ros2 run mycobot_280_real agarrar_guayaba_node.py --ros-args -p diametro_mm:=50.
 ```
 Ctrl+C stops the arm.
 
-### Parameters (`-p name:=value`)
-| Parameter | Description |
-|---|---|
-| `diametro_mm` | Guava diameter, measured with a ruler |
-| `ajuste_z_mm` | Grasp height offset: `+10` = 1 cm higher, `-10` = lower (base: 98 mm) |
-| `apriete_mm` | Grip squeeze, default 4; drops it → 6, bruises it → 2 |
-| `tolerancia_agarre_px` | Default 20; if it says "no cierro" → 30 |
+The final grasp alignment uses the reference images in `referencias_agarre/`
+(`agarre_bueno_z88.jpg` is the target position; see `NOTAS.md`).
