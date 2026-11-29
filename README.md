@@ -43,9 +43,9 @@ ros2 launch mycobot_gripper gripper.launch.py
 **Terminal 3 — grasp** (without the venv):
 ```bash
 # dry run: moves down but does NOT close the gripper
-ros2 run mycobot_280_real agarrar_guayaba_node.py --ros-args -p solo_prueba:=true -p diametro_mm:=50.0
+ros2 run mycobot_280_real agarrar_guayaba_node.py --ros-args -p solo_prueba:=true
 # real grasp
-ros2 run mycobot_280_real agarrar_guayaba_node.py --ros-args -p diametro_mm:=50.0
+ros2 run mycobot_280_real agarrar_guayaba_node.py
 ```
 Ctrl+C stops the arm.
 
