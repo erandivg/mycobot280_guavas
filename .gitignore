@@ -21,11 +21,8 @@ datasets/
 # Dependencia clonada aparte
 src/warehouse_ros_mongo/
 
-# Modelos viejos/duplicados (solo se sube v3)
+# Modelos viejos/duplicados (solo se sube el modelo en uso)
 models_ia/*.zip
-models_ia/ckpt_pvt/
-models_ia/guayabas/ckpt_pvt/
-models_ia/guayabas/ckpt_pvt_v2/
 src/*.zip
 
 # Logs

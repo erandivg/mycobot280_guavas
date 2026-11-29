@@ -11,7 +11,7 @@ ROS 2 Humble workspace for detecting and grasping guavas with a real myCobot 280
   (`guava_detector_node.py`), visual servoing (`acercar_guayaba_node.py`) and grasping
   (`agarrar_guayaba_node.py`).
 - `src/mycobot_gripper`: MG996R gripper node (`/gripper/angle`) and ESP32 firmware.
-- `models_ia/guayabas/ckpt_pvt_v3/ckpt_pvt`: guava detection model (Git LFS).
+- `models_ia/guayabas/ckpt_pvt_v2/ckpt_pvt`: guava detection model (Git LFS).
 - `referencias_agarre/`: grasp reference images and notes.
 
 ## Setup

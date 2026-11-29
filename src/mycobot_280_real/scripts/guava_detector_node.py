@@ -75,7 +75,7 @@ class GuavaDetector(Node):
     def __init__(self):
         super().__init__('guava_detector')
         P = self.declare_parameter
-        P('model_path', os.path.expanduser('~/Documents/cobot_ros2/models_ia/guayabas/ckpt_pvt_v3/ckpt_pvt'))
+        P('model_path', os.path.expanduser('~/Documents/cobot_ros2/models_ia/guayabas/ckpt_pvt_v2/ckpt_pvt'))
         P('threshold', 0.5)
         P('rate_hz', 30.0)                 # cuadros procesados por segundo (como máximo)
         P('fp16', False)                   # media precisión en GPU: ~70 ms -> ~58 ms por cuadro

@@ -47,7 +47,7 @@ def generate_launch_description():
         DeclareLaunchArgument('fp16', default_value='false',
                               description='media precisión en GPU (algo más rápido)'),
         DeclareLaunchArgument('model_path',
-                              default_value=os.path.join(WS, 'models_ia', 'guayabas', 'ckpt_pvt_v3', 'ckpt_pvt')),
+                              default_value=os.path.join(WS, 'models_ia', 'guayabas', 'ckpt_pvt_v2', 'ckpt_pvt')),
         DeclareLaunchArgument('venv_python', default_value=os.path.join(WS, '.venv', 'bin', 'python3')),
         webcam,
         detector,
