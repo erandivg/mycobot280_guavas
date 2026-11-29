@@ -1,0 +1,18 @@
+<?xml version='1.0'?>
+<sdf version='1.10'>
+  <model name='table'>
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <scale>0.643 1 0.786</scale>   <!-- 0.45 (x) x 0.351 (alto) x 0.55 (y) m -->
+            <uri>table.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <!-- sin colisión de malla: worlds/cell.sdf agrega una losa (table_collision) -->
+    </link>
+  </model>
+
+</sdf>

@@ -1,0 +1,32 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.pio/
+*.elf
+*.bin
+*.bag
+*.db3
+rosbag*/
+datasets/
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Dependencia clonada aparte
+src/warehouse_ros_mongo/
+
+# Modelos viejos/duplicados (solo se sube v3)
+models_ia/*.zip
+models_ia/ckpt_pvt/
+models_ia/guayabas/ckpt_pvt/
+models_ia/guayabas/ckpt_pvt_v2/
+src/*.zip
+
+# Logs
+*.log

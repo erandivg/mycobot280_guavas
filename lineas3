@@ -1,0 +1,32 @@
+############ AGARRAR GUAYABA ############
+
+# Puertos: /dev/ttyACM0 = myCobot   /dev/ttyUSB0 = gripper
+ls /dev/ttyUSB* /dev/ttyACM*
+# Si el myCobot no responde: 12 V encendido y pantalla M5 en Transponder -> USB UART ("Atom: ok")
+
+#--- TERMINAL 1: cámara + detector (CON venv) ---
+cd ~/Documents/cobot_ros2 && source /opt/ros/humble/setup.bash && source install/setup.bash && source .venv/bin/activate
+ros2 launch mycobot_280_real guava_detection.launch.py        # otra cámara: device:=2
+
+#--- TERMINAL 2: gripper (SIN venv) ---
+cd ~/Documents/cobot_ros2 && source /opt/ros/humble/setup.bash && source install/setup.bash
+ros2 launch mycobot_gripper gripper.launch.py
+
+#--- TERMINAL 3: agarrar (SIN venv) ---
+cd ~/Documents/cobot_ros2 && source /opt/ros/humble/setup.bash && source install/setup.bash
+# prueba (baja pero NO cierra):
+ros2 run mycobot_280_real agarrar_guayaba_node.py --ros-args -p solo_prueba:=true -p diametro_mm:=50.0
+# en serio:
+ros2 run mycobot_280_real agarrar_guayaba_node.py --ros-args -p diametro_mm:=50.0
+# Ctrl+C detiene el brazo
+
+#--- AJUSTES (agregar con -p nombre:=valor) ---
+# ajuste_z_mm         altura de agarre: +10 = 1 cm más arriba, -10 = más abajo   (base: 98 mm)
+# apriete_mm          4; la suelta -> 6, la marca -> 2
+# diametro_mm         diámetro de la guayaba medido con regla
+# tolerancia_agarre_px 20; si dice "no cierro" -> 30
+
+# Probar un ángulo del gripper (para medir su apertura):
+ros2 topic pub --once /gripper/angle std_msgs/msg/Int32 "{data: 60}"
+
+# Fotos de referencia del agarre bueno: ~/Documents/cobot_ros2/referencias_agarre/
