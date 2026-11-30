@@ -20,6 +20,22 @@ git lfs pull                      # download the model
 colcon build --packages-select mycobot_280_real mycobot_gripper
 ```
 
+**Python environment for the detector** (not included in the repo). The camera and detector
+run inside a virtual environment (Python 3.10, the one used by ROS 2 Humble):
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install torch torchvision          # pick the CUDA build for your GPU at pytorch.org
+pip install transformers timm safetensors opencv-python-headless pillow "numpy<2" \
+            pyyaml catkin-pkg empy==3.3.4 lark   # the last four let rclpy/ros2 run inside the venv
+deactivate
+```
+
+The arm and gripper nodes run with the system Python (no venv) and need:
+```bash
+pip install pymycobot pyserial
+```
+
 Ports: `/dev/ttyACM0` = myCobot, `/dev/ttyUSB0` = gripper. If the myCobot does not respond,
 check the 12 V power supply and set the M5 screen to Transponder → USB UART ("Atom: ok").
 
