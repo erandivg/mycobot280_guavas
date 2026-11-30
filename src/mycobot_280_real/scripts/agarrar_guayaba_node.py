@@ -21,7 +21,7 @@ Reutiliza el seguimiento, la calibración y el centrado de acercar_guayaba_node.
      apertura: cierra hasta (D - apriete_mm), con D medido. La tabla ángulo<->mm del gripper
      (`gripper_angulos`, `gripper_mm`) hay que medirla una vez con una regla/vernier.
      Baja las puntas `puntas_bajo_centro` mm debajo del centro (ecuador = zona más ancha y firme).
-  5. AJUSTE FINO CON LA FOTO DE REFERENCIA (grasp_references/agarre_bueno_z88.jpg): baja a
+  5. AJUSTE FINO CON LA FOTO DE REFERENCIA (grasp_references/good_grasp_z88.jpg): baja a
      `z_agarre_ref` (+20 mm primero) y corrige XY hasta ver la guayaba en `meta_agarre`, justo
      entre las puntas, como en la foto buena. Si no lo logra, NO cierra.
   6. Levanta `altura_levantar` mm y se queda ahí.
@@ -80,12 +80,12 @@ class AgarrarGuayaba(AcercarGuayaba):
         P('espera_gripper', 2.0)        # s para que el servo termine (la rampa del ESP32 es lenta)
         P('altura_levantar', 80.0)      # mm que sube con la guayaba
         P('solo_prueba', False)         # True: baja a la altura de agarre pero NO cierra
-        # ---- referencia de agarre (grasp_references/agarre_bueno_z88.jpg) ----
+        # ---- referencia de agarre (grasp_references/good_grasp_z88.jpg) ----
         P('meta_agarre', [387.0, 307.0])  # px donde se ve la guayaba (entre las puntas) al agarrar bien
         P('z_agarre_ref', 98.0)         # mm, z de agarre: foto a 88, +10 porque rozaba la mesa
         P('usar_z_referencia', True)    # True: agarrar a z_agarre_ref (+ ajuste_z_mm); False: z estimada
         P('altura_ajuste_fino', 20.0)   # mm sobre la z de agarre donde hace la 1a corrección fina
-        P('tolerancia_agarre_px', 20.0) # px de error aceptable respecto a meta_agarre (agarre_bueno2 está a 41 px)
+        P('tolerancia_agarre_px', 20.0) # px de error aceptable respecto a meta_agarre (good_grasp2 está a 41 px)
         self.pub_gripper = self.create_publisher(Int32, '/gripper/angle', 10)
         self.muestras = []              # (z del brazo, ancho px) con la guayaba en meta_vision
         self.D = None                   # diámetro de la guayaba (mm)
@@ -419,7 +419,7 @@ class AgarrarGuayaba(AcercarGuayaba):
         abajo = self.coords()
         if self.p('solo_prueba'):
             self.log(f'solo_prueba: estoy a la altura de agarre en {[round(t) for t in abajo[:3]]} y NO '
-                     'cierro. ¿Se ve como agarre_bueno_z88.jpg? Altura -> ajuste_z_mm.')
+                     'cierro. ¿Se ve como good_grasp_z88.jpg? Altura -> ajuste_z_mm.')
             return
 
         # --- cerrar y levantar ---

@@ -66,4 +66,4 @@ ros2 run mycobot_280_real agarrar_guayaba_node.py
 Ctrl+C stops the arm.
 
 The final grasp alignment uses the reference images in `grasp_references/`
-(`agarre_bueno_z88.jpg` is the target position; see `NOTAS.md`).
+(`good_grasp_z88.jpg` is the target position; see `NOTES.md`).
