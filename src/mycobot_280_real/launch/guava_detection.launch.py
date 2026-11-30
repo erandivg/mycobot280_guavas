@@ -17,7 +17,20 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
-WS = os.path.expanduser('~/Documents/cobot_ros2')
+from ament_index_python.packages import get_package_prefix
+
+
+def espacio_de_trabajo():
+    """Raíz del espacio de trabajo: la carpeta que contiene install/ y src/."""
+    d = get_package_prefix('mycobot_280_real')      # <ws>/install/mycobot_280_real
+    while d != os.path.dirname(d):
+        if os.path.isdir(os.path.join(d, 'install')) and os.path.isdir(os.path.join(d, 'src')):
+            return d
+        d = os.path.dirname(d)
+    return os.getcwd()
+
+
+WS = espacio_de_trabajo()
 
 
 def generate_launch_description():

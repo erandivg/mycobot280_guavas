@@ -13,8 +13,8 @@ No ver guayabas no es un error: el nodo solo lo avisa y sigue procesando cuadros
 
 Ejecutar (con el entorno virtual activo, que tiene torch y transformers):
   source /opt/ros/humble/setup.bash
-  source ~/Documents/cobot_ros2/install/setup.bash
-  source ~/Documents/cobot_ros2/.venv/bin/activate
+  source install/setup.bash        (desde la raíz del espacio de trabajo)
+  source .venv/bin/activate
   ros2 run mycobot_280_real guava_detector_node.py
 """
 import io
@@ -71,11 +71,22 @@ def msg_to_rgb(msg):
     raise ValueError(f'Codificación no soportada: {msg.encoding}')
 
 
+def espacio_de_trabajo():
+    """Raíz del espacio de trabajo: la carpeta que contiene install/ y src/."""
+    from ament_index_python.packages import get_package_prefix
+    d = get_package_prefix('mycobot_280_real')      # <ws>/install/mycobot_280_real
+    while d != os.path.dirname(d):
+        if os.path.isdir(os.path.join(d, 'install')) and os.path.isdir(os.path.join(d, 'src')):
+            return d
+        d = os.path.dirname(d)
+    return os.getcwd()
+
+
 class GuavaDetector(Node):
     def __init__(self):
         super().__init__('guava_detector')
         P = self.declare_parameter
-        P('model_path', os.path.expanduser('~/Documents/cobot_ros2/models_ia/guayabas/ckpt_pvt_v2/ckpt_pvt'))
+        P('model_path', os.path.join(espacio_de_trabajo(), 'models_ia', 'guayabas', 'ckpt_pvt_v2', 'ckpt_pvt'))
         P('threshold', 0.5)
         P('rate_hz', 30.0)                 # cuadros procesados por segundo (como máximo)
         P('fp16', False)                   # media precisión en GPU: ~70 ms -> ~58 ms por cuadro

@@ -29,8 +29,8 @@ Para ver qué controles tiene tu cámara: v4l2-ctl -d /dev/video0 --list-ctrls
 
 Ejecutar (con el entorno virtual activo, que tiene opencv):
   source /opt/ros/humble/setup.bash
-  source ~/Documents/cobot_ros2/install/setup.bash
-  source ~/Documents/cobot_ros2/.venv/bin/activate
+  source install/setup.bash        (desde la raíz del espacio de trabajo)
+  source .venv/bin/activate
   ros2 run mycobot_280_real webcam_node.py --ros-args -p device:=0
 """
 import re

@@ -6,7 +6,7 @@ find_package(ament_cmake REQUIRED)
 install(DIRECTORY launch
   DESTINATION share/${PROJECT_NAME})
 
-# Nodos de Python. Necesitan opencv/torch/transformers del venv (~/Documents/cobot_ros2/.venv):
+# Nodos de Python. Necesitan opencv/torch/transformers del venv (<espacio de trabajo>/.venv):
 # el launch los corre con ese python; con ros2 run, activar antes el venv.
 install(PROGRAMS
   scripts/webcam_node.py
